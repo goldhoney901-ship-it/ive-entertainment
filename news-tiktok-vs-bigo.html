@@ -1561,6 +1561,44 @@ n.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click
 @media (max-width:600px){#ive-chat{right:8px;left:8px;width:auto;bottom:86px;height:70vh}#ive-chat-btn{right:14px;bottom:14px}}
 </style>
 
+<style id="ux-1223">
+/* 1. 본문 글씨 진하게 */
+.hm-card p,.hm-steps p,.hm-faq p{color:#2e2638}
+@media(max-width:760px){.hm-card p,.hm-steps p{font-size:14.5px;line-height:1.6}}
+/* 2. 빠른 메뉴 */
+.qk{position:fixed;top:auto;left:auto;right:22px;bottom:96px;width:auto;height:auto;background:none;z-index:9989;display:flex;flex-direction:column;gap:10px;transition:opacity .2s}
+.qk a{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font:800 12.5px/1.25 'Pretendard','Noto Sans KR',sans-serif;box-shadow:0 6px 16px rgba(26,20,36,.18)}
+.qk .qk-k{background:#FEE500;color:#111}
+.qk .qk-a{background:#ff2d78;color:#fff}
+.qk.off{opacity:0;pointer-events:none}
+@media(max-width:760px){.qk{right:12px;bottom:72px;gap:8px}.qk a{width:50px;height:50px;font-size:11px}}
+/* 3. 가입 4단계 흐름 */
+.hm-steps{gap:18px}
+.hm-steps li{position:relative;flex-direction:column;gap:14px;background:none;border:0;padding:0;border-radius:0}
+.hm-steps i{width:46px;height:46px;font-size:18px;position:relative;z-index:1;box-shadow:0 0 0 6px #fff7fa,0 6px 16px rgba(255,45,120,.3)}
+.hm-steps li:not(:last-child)::after{content:'';position:absolute;top:23px;left:58px;right:-12px;border-top:2px dashed rgba(255,45,120,.45)}
+.hm-steps b{font-size:17px}
+@media(max-width:760px){
+ .hm-steps{grid-template-columns:1fr;gap:22px}
+ .hm-steps li{flex-direction:row;gap:16px;padding:0}
+ .hm-steps i{width:40px;height:40px;font-size:16px}
+ .hm-steps li:not(:last-child)::after{top:46px;bottom:-20px;left:19px;right:auto;border-top:0;border-left:2px dashed rgba(255,45,120,.45)}
+}
+/* 4. 읽어 보면 좋은 글 */
+.hm-wrap .hm-reads-h{margin:36px 0 12px;font-size:15px;font-weight:800!important;color:#1a1424}
+.hm-reads{grid-template-columns:repeat(3,1fr);gap:12px;margin-top:0}
+.hm-reads a{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;background:#fff;border:1px solid rgba(26,20,36,.08);box-shadow:0 6px 18px rgba(26,20,36,.06);transition:transform .15s}
+.hm-reads a:hover{transform:translateY(-2px)}
+.hm-reads small{font-size:12px;font-weight:700;color:#ff2d78}
+.hm-reads b{font-size:16px;line-height:1.4;color:#1a1424;word-break:keep-all;flex:1}
+.hm-reads span{font-size:13px;font-weight:700;color:#6a6078}
+@media(max-width:760px){
+ .hm-reads{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:0 -20px;padding:2px 20px 10px}
+ .hm-reads a{flex:0 0 72%;scroll-snap-align:start}
+}
+</style>
+<div class="qk" role="navigation" aria-label="빠른 메뉴"><a class="qk-k" href="https://open.kakao.com/o/szo3y1jf" target="_blank" rel="noopener">카톡<br>상담</a><a class="qk-a" href="apply.html">지원<br>하기</a></div>
+<script>document.addEventListener('DOMContentLoaded',function(){var c=document.getElementById('ive-chat'),q=document.querySelector('.qk');if(!c||!q)return;function u(){q.classList.toggle('off',getComputedStyle(c).display!=='none')}new MutationObserver(u).observe(c,{attributes:true,attributeFilter:['style','class']});u();});</script>
 <button id="ive-chat-btn" aria-label="AI 상담 열기">💬<span class="ive-dot"></span></button>
 <div id="ive-chat" role="dialog" aria-label="IVE AI 상담">
   <div class="ive-head">
