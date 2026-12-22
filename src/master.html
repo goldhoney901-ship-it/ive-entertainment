@@ -1172,6 +1172,51 @@ body{background:#fff;color:#1a1424}
 .hs1-inner .hero-newlogo{width:220px}
 .hm-sec{padding:84px 24px}
 .hm-alt{background:#fff7fa}
+.st-applied{background:#fff0f5;border:1px solid rgba(255,45,120,.25);color:#1a1424;border-radius:12px;padding:12px 16px;font-size:14px;margin:4px 0 14px}
+.st-applied b{color:#ff2d78}
+/* ===== 방송 스타일 테스트 ===== */
+.st{background:linear-gradient(135deg,#ff2d78 0%,#ff5c97 100%);padding:84px 24px;color:#fff;overflow:hidden}
+.st-wrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.st-eye{font:600 12px 'DM Mono',monospace;letter-spacing:3px;color:rgba(255,255,255,.8);margin:0}
+.st-q{font-size:34px;font-weight:800;letter-spacing:-.5px;line-height:1.3;margin:10px 0 8px;word-break:keep-all}
+.st-step{font-size:14px;color:rgba(255,255,255,.85);margin:0 0 22px}
+.st-bar{height:4px;background:rgba(255,255,255,.3);border-radius:4px;margin-bottom:24px;overflow:hidden}
+.st-bar i{display:block;height:100%;background:#fff;border-radius:4px;transition:width .3s}
+.st-opts{display:grid;gap:10px}
+.st-opts button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid rgba(255,255,255,.55);border-radius:14px;padding:16px 20px;font-size:16px;font-weight:600;line-height:1.45;word-break:keep-all;transition:.15s}
+.st-opts button::after{content:'→';font-weight:800}
+.st-opts button:hover{background:#fff;color:#ff2d78;border-color:#fff}
+.st-art{position:relative;aspect-ratio:4/5;max-width:340px;margin-left:auto;background:#fff;border-radius:28px;box-shadow:0 24px 60px rgba(120,0,50,.35);transform:rotate(3deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1a1424;text-align:center;padding:28px}
+.st-art .live{position:absolute;top:18px;left:18px;background:#ff3b30;color:#fff;font:700 11px 'DM Mono',monospace;letter-spacing:2px;padding:5px 10px;border-radius:999px}
+.st-art .view{position:absolute;top:18px;right:18px;background:#f3eff5;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.st-art .emo{font-size:84px;line-height:1}
+.st-art-t b{display:block;font-weight:800;font-size:20px;margin-top:16px;word-break:keep-all}
+.st-art-t p{font-size:14px;color:#6a6078;margin:8px 0 0;word-break:keep-all}
+.st-chat{position:absolute;left:-28px;bottom:40px;background:#fff;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 10px 24px rgba(0,0,0,.15);transform:rotate(-3deg)}
+/* 결과 */
+.st-res{display:none}
+.st.done .st-quiz{display:none}.st.done .st-res{display:block}
+.st-type{display:inline-block;background:#fff;color:#ff2d78;font-weight:800;font-size:15px;padding:6px 14px;border-radius:999px;margin:14px 0 6px}
+.st-res h3{font-size:34px;font-weight:800;margin:6px 0 12px;letter-spacing:-.5px;word-break:keep-all}
+.st-res p{font-size:16px;line-height:1.7;margin:0 0 10px;color:rgba(255,255,255,.95);word-break:keep-all}
+.st-tips{list-style:none;padding:0;margin:16px 0 24px;display:grid;gap:8px}
+.st-tips li{background:rgba(255,255,255,.16);border-radius:12px;padding:12px 16px;font-size:15px;word-break:keep-all}
+.st-cta{display:flex;gap:10px;flex-wrap:wrap}
+.st-cta a{display:inline-flex;align-items:center;border-radius:999px;font-weight:800;text-decoration:none;padding:15px 26px;font-size:16px}
+.st-cta .a1{background:#fff;color:#ff2d78}
+.st-cta .a2{background:#FEE500;color:#111;font-size:14px}
+.st-retry{all:unset;cursor:pointer;display:inline-block;margin-top:18px;font-size:14px;text-decoration:underline;color:rgba(255,255,255,.85)}
+.st-note{font-size:12px;color:rgba(255,255,255,.75);margin-top:14px}
+@media(max-width:760px){
+ .st{padding:56px 20px}
+ .st-wrap{grid-template-columns:1fr;gap:28px}
+ .st-art{order:-1;max-width:none;aspect-ratio:auto;flex-direction:row;gap:14px;padding:18px 20px;transform:none;border-radius:20px;justify-content:flex-start;text-align:left}
+ .st-art .emo{font-size:44px}.st-art-t b{display:block;margin-top:0;font-size:17px}.st-art-t p{font-size:13px;margin-top:4px}
+ .st-art .live,.st-art .view,.st-chat{display:none}
+ .st-q,.st-res h3{font-size:25px}
+ .st-opts button{font-size:15px;padding:14px 16px}
+}
+
 .hm-wrap{max-width:1000px;margin:0 auto}
 .hm-eye{font:600 12px 'DM Mono',monospace;letter-spacing:3px;color:#ff2d78;margin:0}
 .hm-title{font-family:'Pretendard','Noto Sans KR',sans-serif;font-size:32px;font-weight:800;letter-spacing:-.5px;color:#1a1424;margin:8px 0 28px}
@@ -1400,6 +1445,89 @@ body{background:#fff;color:#1a1424}
     <a class="hm-more" href="creators.html">크리에이터 더 보기 →</a>
   </div>
 </section>
+<section class="st" id="styleTest">
+ <div class="st-wrap">
+  <div>
+   <div class="st-quiz">
+    <p class="st-eye">BROADCAST STYLE TEST</p>
+    <h2 class="st-q" id="stQ"></h2>
+    <p class="st-step" id="stStep"></p>
+    <div class="st-bar"><i id="stBar"></i></div>
+    <div class="st-opts" id="stOpts"></div>
+   </div>
+   <div class="st-res">
+    <p class="st-eye" style="letter-spacing:1px;font-family:inherit;font-weight:700">나의 방송 스타일</p>
+    <span class="st-type" id="rType"></span>
+    <h3 id="rTitle"></h3>
+    <p id="rDesc"></p>
+    <ul class="st-tips" id="rTips"></ul>
+    <div class="st-cta">
+     <a class="a1" id="rApply" href="apply.html">이 결과로 지원하기 →</a>
+     <a class="a2" href="https://open.kakao.com/o/szo3y1jf" target="_blank" rel="noopener">카톡으로 먼저 물어보기</a>
+    </div>
+    <button class="st-retry" onclick="stStart()">다시 해 보기</button>
+    <p class="st-note">재미로 보는 테스트예요. 정확한 방향은 담당자와 상담하며 함께 정해요.</p>
+   </div>
+  </div>
+  <div class="st-art" id="stArt">
+   <span class="live">● LIVE</span><span class="view">👀 2</span>
+   <div class="emo" id="aEmo">📱</div>
+   <div class="st-art-t"><b id="aTitle">첫 방송을 켠 지 10분</b>
+   <p id="aDesc">질문 3개면 나에게 맞는 방송 스타일을 알 수 있어요</p></div>
+   <div class="st-chat" id="aChat">💬 안녕하세요~ 처음 왔어요!</div>
+  </div>
+ </div>
+</section>
+<script>
+const ST_Q=[
+ {q:'첫 방송을 켰는데,<br>시청자가 두 명 들어왔다면?',o:[
+  ['이름 불러 주고 오늘 하루 어땠는지 물어본다','talk'],
+  ['좋아하는 노래 틀고 같이 흥얼거린다','song'],
+  ['간단한 게임이나 미션을 같이 해 보자고 한다','play'],
+  ['웃으면서 편하게 분위기를 천천히 만든다','heal']]},
+ {q:'친구들이 나한테<br>자주 하는 말은?',o:[
+  ['"너랑 얘기하면 시간 가는 줄 몰라"','talk'],
+  ['"노래방 가면 마이크를 안 놔"','song'],
+  ['"너는 뭘 해도 웃겨"','play'],
+  ['"너랑 있으면 마음이 편해"','heal']]},
+ {q:'방송할 수 있는<br>시간대는 언제쯤이에요?',o:[
+  ['퇴근·하교 후 저녁','eve'],['늦은 밤','night'],['낮 시간','day'],['아직 잘 모르겠어요','unk']],time:true}
+];
+const ST_R={
+ talk:{t:'토크형',e:'🎙️',h:'대화로 사람을 붙잡는 토크형 호스트',d:'시청자 한 명 한 명의 이름을 기억하고 대화를 이어 가는 방송이 잘 맞아요. 단골이 생기는 속도가 빠른 스타일이에요.',tips:['시청자 이름 불러 주기, 오늘의 질문 하나로 시작해요','잔잔한 배경음악과 밝은 조명이면 충분해요']},
+ song:{t:'노래형',e:'🎤',h:'목소리로 방을 채우는 노래형 호스트',d:'신청곡을 받고 함께 부르는 방송이 잘 맞아요. 노래 실력보다 즐겁게 부르는 분위기가 더 중요해요.',tips:['신청곡 받기로 시청자 참여를 끌어내요','마이크 하나만 바꿔도 소리가 확 달라져요']},
+ play:{t:'놀이형',e:'🎮',h:'함께 노는 재미를 주는 놀이형 호스트',d:'미션, 게임, 리액션으로 시청자와 같이 노는 방송이 잘 맞아요. PK(방송 대결) 같은 이벤트와도 궁합이 좋아요.',tips:['간단한 미션 하나로 첫 방송을 시작해 봐요','리액션이 곧 콘텐츠가 돼요']},
+ heal:{t:'힐링형',e:'🌙',h:'편안함을 주는 힐링형 호스트',d:'하루 끝에 들르고 싶은 편안한 방송이 잘 맞아요. 크게 말하지 않아도 오래 머무는 시청자가 생기는 스타일이에요.',tips:['고정 시간에 꾸준히 켜는 게 가장 큰 힘이에요','잔잔한 음악, 따뜻한 조명을 추천해요']}
+};
+const ART=[['📱','첫 방송을 켠 지 10분','질문 3개면 나에게 맞는 방송 스타일을 알 수 있어요','💬 안녕하세요~ 처음 왔어요!'],
+ ['😊','거의 다 왔어요','친구들이 보는 나는 어떤 사람일까요?','💬 언니 목소리 좋다 ㅎㅎ'],
+ ['🕖','마지막 질문','방송 시간은 나중에 바꿔도 괜찮아요','💬 내일도 와요?']];
+let stI=0,stS={},stT='';
+function stRender(){
+ const d=ST_Q[stI];
+ document.getElementById('stQ').innerHTML=d.q;
+ document.getElementById('stStep').textContent=(stI+1)+' / '+ST_Q.length;
+ document.getElementById('stBar').style.width=((stI)/ST_Q.length*100+8)+'%';
+ const a=ART[stI];['aEmo','aTitle','aDesc','aChat'].forEach((id,k)=>document.getElementById(id).textContent=a[k]);
+ const box=document.getElementById('stOpts');box.innerHTML='';
+ d.o.forEach(([txt,v])=>{const b=document.createElement('button');b.textContent=txt;b.onclick=()=>stPick(v,!!d.time);box.appendChild(b)});
+}
+function stPick(v,isTime){
+ if(isTime){stT=v}else{stS[v]=(stS[v]||0)+(stI===0?1.1:1)}
+ stI++; if(stI<ST_Q.length){stRender();return}
+ const k=Object.keys(stS).sort((a,b)=>stS[b]-stS[a])[0], r=ST_R[k];
+ document.getElementById('rType').textContent=r.e+' '+r.t;
+ document.getElementById('rTitle').textContent=r.h;
+ document.getElementById('rDesc').textContent=r.d;
+ document.getElementById('rTips').innerHTML=r.tips.map(x=>'<li>'+x+'</li>').join('')+'<li>BIGO LIVE·TikTok LIVE 중 어디서 시작할지는 담당자와 함께 정해요</li>';
+ document.getElementById('rApply').href='apply.html?style='+k+'&time='+stT;
+ document.getElementById('aEmo').textContent=r.e;document.getElementById('aTitle').textContent=r.t+' 호스트';
+ document.getElementById('aDesc').textContent='나에게 맞는 방송 스타일을 찾았어요';document.getElementById('aChat').textContent='💬 다음 방송 언제예요?';
+ document.getElementById('styleTest').classList.add('done');
+}
+function stStart(){stI=0;stS={};stT='';document.getElementById('styleTest').classList.remove('done');stRender()}
+stStart();
+</script>
 <section class="hm-sec hm-alt">
   <div class="hm-wrap">
     <p class="hm-eye">FAQ</p>
@@ -2207,6 +2335,8 @@ body{background:#fff;color:#1a1424}
         <textarea name="question" maxlength="1000" class="form-input" style="min-height:110px;resize:vertical;line-height:1.6" placeholder="방송 시간, 장비, 진행 방식 등 궁금한 점을 적어 주시면 상담 때 먼저 안내드려요"></textarea>
       </div>
       </details>
+      <input type="hidden" name="stylePref">
+      <p class="st-applied" id="stApplied" hidden></p>
       <div class="form-privacy">
         <input type="checkbox" id="privacy" required>
         <label for="privacy">개인정보 수집 및 이용에 동의합니다. IVE Entertainment는 지원 처리 목적으로만 정보를 사용합니다. (접수 내용은 이메일 전송 서비스 Web3Forms를 거쳐 회사 이메일로 전달됩니다.) <a href="privacy-site.html" target="_blank" style="color:var(--neon-pink)">개인정보처리방침 보기</a></label>
@@ -2642,7 +2772,7 @@ function handleSubmit(e) {
       ...(v('email') ? { replyto: v('email') } : {}),
       '이름': v('name'), '연락처': v('phone'), '이메일': v('email') || '(미입력)', '생년월일': v('birth'),
       '관심 플랫폼': [...f.querySelectorAll('input[name="platforms"]:checked')].map(x=>x.value).join(', '), 'SNS URL': v('sns'), '방송 경험': v('experience'),
-      '알게 된 경로': v('source') || '(선택 안 함)', '미리 궁금한 점': v('question') || '(없음)',
+      '방송 스타일 테스트': v('stylePref') || '(안 함)', '알게 된 경로': v('source') || '(선택 안 함)', '미리 궁금한 점': v('question') || '(없음)',
       '개인정보 동의': f.querySelector('#privacy').checked ? '동의' : '미동의'
     })
   }).then(r => r.json()).then(d => {
@@ -2659,6 +2789,11 @@ function handleSubmit(e) {
     setTimeout(() => { btn.textContent = '지원서 보내기'; btn.style.background = ''; btn.style.color = ''; }, 3000);
   });
 }
+(function(){try{var q=new URLSearchParams(location.search),s=q.get('style');if(!s)return;
+var S={talk:'토크형',song:'노래형',play:'놀이형',heal:'힐링형'},T={eve:'저녁',night:'늦은 밤',day:'낮',unk:'미정'};
+if(!S[s])return;var val=S[s]+(T[q.get('time')]?' · 희망 시간 '+T[q.get('time')]:'');
+var f=document.querySelector('.apply-form');if(!f||!f.elements.stylePref)return;f.elements.stylePref.value=val;
+var b=document.getElementById('stApplied');b.innerHTML='🎯 방송 스타일 테스트 결과 <b></b>도 지원서에 함께 전달돼요.';b.querySelector('b').textContent=val;b.hidden=false;}catch(e){}})();
 </script>
 
 <script>
