@@ -1,7 +1,7 @@
 // IVE Entertainment 홈페이지 AI 상담 - Cloudflare Worker
 // 역할: 홈페이지 채팅창 → (이 Worker, API 키 보관) → Google Gemini
 // API 키는 이 코드에 넣지 않습니다. Cloudflare의 Secret "GEMINI_API_KEY"에만 저장합니다.
-import { LEGAL_REFS } from "./legal_refs.js"; // 법 조문 원문 (legalize-kr에서 자동 생성, worker/legal/ 참고)
+import { LEGAL_REFS, LEGAL_REF_LIST } from "./legal_refs.js"; // 법 조문 원문 (legalize-kr에서 자동 생성, worker/legal/ 참고)
 
 const ALLOWED_ORIGINS = [
   "https://ive-entertainment.com",
@@ -137,11 +137,30 @@ const REVIEW_PROMPT = `너는 IVE Entertainment 법무팀 검토자다. 상담 �
 ` + "\n" + LEGAL_KB;
 
 // 예비 AI(Groq, 무료). 키는 Cloudflare Secret "GROQ_API_KEY"에만 저장합니다.
+// 예비 AI는 무료 한도 때문에 법 원문 전체를 못 보내므로, 질문에 맞는 조문만 최대 3개 골라 보낸다
+const REF_PICK = [
+  [/위약금|위약벌|손해\s*배상|배상/, ["민법398", "약관8", "민법103"]],
+  [/약관|불공정|일방적|노예/, ["약관6", "민법103"]],
+  [/해지|해제|불이행|약속|안\s*해\s*줘|지원\s*안/, ["민법544"]],
+  [/횡령|정산금|미지급|지급\s*안|정산\s*안/, ["형법356", "대중문화14"]],
+  [/협박/, ["형법283"]],
+  [/업무\s*방해|폭로|명예\s*훼손|허위/, ["형법314", "정보통신망법70"]],
+  [/강요|노출|벗방|선정/, ["형법324"]],
+  [/공갈|돈을?\s*요구/, ["형법350"]],
+  [/계약서|표준\s*계약|설명\s*(안|없)|조건/, ["대중문화7", "대중문화8", "대중문화10"]],
+];
+function pickRefs(text) {
+  const keys = [];
+  for (const [re, ks] of REF_PICK) if (re.test(text)) for (const k of ks) if (!keys.includes(k)) keys.push(k);
+  return keys.slice(0, 3).map(k => (LEGAL_REF_LIST.find(x => x.key === k) || {}).text).filter(Boolean).join("\n\n");
+}
 const GROQ_MODELS = ["llama-3.3-70b-versatile", "openai/gpt-oss-20b", "openai/gpt-oss-120b"]; // 모델마다 무료 사용량이 따로라서 막히면 다음 모델로
 async function callGroq(env, system, contents, temperature, timeoutMs = 25000) {
   if (!env.GROQ_API_KEY) return { ok: false, status: 503, detail: "no groq key" };
   // 무료 한도(요청 크기)를 넘지 않게, 긴 법률 참고 지식은 짧은 안내로 바꿔 보낸다
-  const sys = system.replace(LEGAL_KB, "[계약·분쟁 질문] 일반적인 정보만 짧게 안내하고, 구체 판단은 계약서를 가지고 변호사나 IVE 담당자와 상담하라고 권한다.");
+  const lastText = (contents[contents.length - 1]?.parts || []).map(p => p.text || "").join("");
+  const picked = pickRefs(lastText);
+  const sys = system.replace(LEGAL_KB, "[계약·분쟁 질문] 일반적인 정보만 짧게 안내하고, 구체 판단은 계약서를 가지고 변호사나 IVE 담당자와 상담하라고 권한다." + (picked ? "\n[법령 원문 — 아래 조문만 번호를 들어 인용할 수 있음]\n" + picked : ""));
   const messages = [{ role: "system", content: sys }].concat(
     contents.map(c => ({ role: c.role === "model" ? "assistant" : "user", content: (c.parts || []).map(p => p.text || "").join("") }))
   );
@@ -187,20 +206,24 @@ function scrub(r) {
   return r;
 }
 
+const GEMINI_BUDGET_MS = 15000; // 기본 AI가 이 시간 안에 답을 못 주면 바로 예비 AI로 넘긴다
 async function callGemini(env, system, contents, temperature, timeoutMs = 25000) {
   if (env.FORCE_GROQ) return scrub(await callGroq(env, system, contents, temperature, timeoutMs));
-  const g = await callGeminiOnly(env, system, contents, temperature, timeoutMs);
+  const g = await callGeminiOnly(env, system, contents, temperature, Math.min(timeoutMs, GEMINI_BUDGET_MS));
   if (g.ok && g.text) return scrub(g);
   const q = await callGroq(env, system, contents, temperature, timeoutMs);
   return scrub(q.ok ? q : g);
 }
 
 async function callGeminiOnly(env, system, contents, temperature, timeoutMs = 25000) {
-  let r;
+  let r = { ok: false, status: 504 };
+  const deadline = Date.now() + timeoutMs; // 모델을 바꿔 가며 시도해도 전체 대기 시간은 timeoutMs를 넘지 않는다
   for (const model of MODELS) {
+    const left = deadline - Date.now();
+    if (left < 2000) break;
     try {
       r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        signal: AbortSignal.timeout(timeoutMs),
+        signal: AbortSignal.timeout(left),
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
         body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, generationConfig: { temperature, maxOutputTokens: 8192 } }),
@@ -272,12 +295,16 @@ export default {
     const isLegal = LEGAL_RE.test(lastQ) && (DISPUTE_RE.test(lastQ) || !NEWBIE_RE.test(lastQ));
 
     if (isLegal) {
+      const t0 = Date.now();
       const draft = await callGemini(env, COUNSEL_PROMPT, contents, 0.3, 28000);
       if (!draft.ok) {
         const status = draft.status === 429 ? 429 : 502;
         return json({ error: status === 429 ? "오늘 AI 사용량이 많습니다. 카카오톡으로 문의해 주세요." : "AI 응답에 실패했습니다.", code: draft.status }, status, origin);
       }
-      const review = await callGemini(env, REVIEW_PROMPT, [{ role: "user", parts: [{ text: "방문자 질문:\n" + lastQ + "\n\n답변 초안:\n" + draft.text }] }], 0.1, 28000);
+      // 초안이 늦게 나왔으면 검토를 건너뛰어 방문자가 너무 오래 기다리지 않게 한다
+      const review = (Date.now() - t0 < 20000)
+        ? await callGemini(draft.via === "groq" ? { ...env, FORCE_GROQ: "1" } : env, REVIEW_PROMPT, [{ role: "user", parts: [{ text: "방문자 질문:\n" + lastQ + "\n\n답변 초안:\n" + draft.text }] }], 0.1, 20000)
+        : { ok: false };
       let reply = (review.ok && review.text) ? review.text : draft.text;
       if (!reply.includes("변호사")) reply += "\n※ 저는 변호사가 아닌 AI 상담 도우미이며, 이 내용은 일반적인 정보입니다. 정확한 판단은 계약서를 가지고 변호사나 대한법률구조공단(132)에 확인해 주세요.";
       return json({ reply, mode: "legal", reviewed: !!(review.ok && review.text) }, 200, origin);

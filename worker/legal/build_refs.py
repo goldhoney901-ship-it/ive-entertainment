@@ -43,7 +43,7 @@ def article(text, no):
 def main():
     cfg = json.load(open(os.path.join(HERE, "targets.json"), encoding="utf-8"))
     root = ensure_repo(cfg["laws"], sys.argv[1] if len(sys.argv) > 1 else None)
-    parts, missing = [], []
+    parts, missing, items = [], [], []
     for t in cfg["laws"]:
         text = open(os.path.join(root, t["path"]), encoding="utf-8").read()
         md = meta(text)
@@ -54,13 +54,15 @@ def main():
                 missing.append(f"{name} 제{no}조")
                 continue
             parts.append(f"[{name} 제{no}조({title}) · 시행 {md.get('시행일자','?')}]\n{body}")
+            items.append({"key": f"{t.get('key', name)}{no}", "text": parts[-1]})
     if missing:
         print("찾지 못한 조문:", ", ".join(missing), file=sys.stderr)
         sys.exit(1)
     kb = "\n\n".join(parts).replace("\\", "\\\\").replace("`", "'").replace("${", "$ {")
     js = ("// 자동 생성 파일 - 직접 고치지 말고 worker/legal/targets.json 을 고친 뒤 build_refs.py 를 실행하세요.\n"
           "// 출처: legalize-kr (국가법령정보센터 OpenAPI 원문), https://github.com/legalize-kr/legalize-kr\n"
-          f"export const LEGAL_REFS = `\n[법령 원문 — 아래 조문만 번호를 들어 인용할 수 있음]\n{kb}\n`;\n")
+          f"export const LEGAL_REFS = `\n[법령 원문 — 아래 조문만 번호를 들어 인용할 수 있음]\n{kb}\n`;\n"
+          f"export const LEGAL_REF_LIST = {json.dumps(items, ensure_ascii=False, indent=0)};\n")
     open(OUT, "w", encoding="utf-8").write(js)
     print(f"조문 {len(parts)}개 → {os.path.relpath(OUT)} ({len(js)}자)")
 
